@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base resets                                                         */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0d080b;
+    color: #f5f0f2;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Hide native cursor on precise-pointer devices; the custom cursor
+     replaces it. Touch devices keep default behaviour (see below). */
+  @media (hover: hover) and (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active * {
+      cursor: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(255, 45, 120, 0.3);
+    color: #f5f0f2;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbar styling                                                   */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ff2d78 #160d12;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #160d12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff2d78, #ff6ba8);
+    border-radius: 6px;
+    border: 2px solid #160d12;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff2d78;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable component classes                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .section-label {
+    @apply font-mono text-accent-cyan text-sm tracking-wide;
+  }
+
+  .section-heading {
+    @apply font-display font-bold text-text-primary;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  /* Corner-bracket "security scan frame" used for illustration slots. */
+  .scan-frame::before,
+  .scan-frame::after,
+  .scan-frame > .scan-corner::before,
+  .scan-frame > .scan-corner::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #ff2d78;
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .scan-frame::before {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .scan-frame::after {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+  }
+
+  .scan-frame > .scan-corner::before {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .scan-frame > .scan-corner::after {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .text-glow-magenta {
+    text-shadow: 0 0 12px rgba(255, 45, 120, 0.5);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 12px rgba(125, 232, 240, 0.5);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Matrix / CRT glitch heading (pure CSS)                              */
+/* ------------------------------------------------------------------ */
+/*
+ * Palette is variable-driven so it can be re-skinned in one place.
+ * --glitch-accent : primary neon channel (currently the magenta accent)
+ * --glitch-alert  : secondary channel for the RGB / chromatic split
+ */
+.glitch-name {
+  --glitch-accent: #ff2d78;
+  --glitch-accent-rgb: 255, 45, 120;
+  --glitch-alert: #ff2d55;
+
+  position: relative;
+  display: inline-block;
+  will-change: transform, opacity, text-shadow;
+
+  /* Resting state: soft layered neon glow (tight inner + two wide halos). */
+  text-shadow: 0 0 8px rgba(var(--glitch-accent-rgb), 0.85),
+    0 0 30px rgba(var(--glitch-accent-rgb), 0.45),
+    0 0 64px rgba(var(--glitch-accent-rgb), 0.22);
+
+  /* Three independent tracks: skew jitter, RGB split, and the CRT flicker.
+     Stable ~90% of the cycle, then a short burst in the final ~8%. */
+  animation: glitch-skew 5s steps(2, end) infinite,
+    glitch-split 5s steps(2, end) infinite,
+    crt-flicker 4.3s steps(1, end) infinite;
+}
+
+/* Horizontal skew jitter — snaps between angles, then back to 0. */
+@keyframes glitch-skew {
+  0%,
+  92%,
+  100% {
+    transform: skewX(0deg);
+  }
+  93% {
+    transform: skewX(-3deg);
+  }
+  95% {
+    transform: skewX(2deg);
+  }
+  97% {
+    transform: skewX(-1deg);
+  }
+  98% {
+    transform: skewX(0deg);
+  }
+}
+
+/* Chromatic aberration — swap the soft glow for hard offset color channels. */
+@keyframes glitch-split {
+  0%,
+  92%,
+  100% {
+    text-shadow: 0 0 8px rgba(var(--glitch-accent-rgb), 0.85),
+      0 0 30px rgba(var(--glitch-accent-rgb), 0.45),
+      0 0 64px rgba(var(--glitch-accent-rgb), 0.22);
+  }
+  93% {
+    text-shadow: -3px 0 0 var(--glitch-accent), 3px 0 0 var(--glitch-alert);
+  }
+  95% {
+    text-shadow: 3px 0 0 var(--glitch-accent), -3px 0 0 var(--glitch-alert);
+  }
+  97% {
+    text-shadow: -2px 0 0 var(--glitch-accent), 2px 0 0 var(--glitch-alert);
+  }
+}
+
+/* Subtle CRT flicker — a barely-there opacity dip that snaps (step timing). */
+@keyframes crt-flicker {
+  0%,
+  46%,
+  50%,
+  90%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll-indicator chevron bounce (respects reduced motion)          */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* Keep the calm neon glow, drop all glitch motion entirely. */
+  .glitch-name {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
