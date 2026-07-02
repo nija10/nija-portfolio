@@ -125,7 +125,7 @@ export const about = {
   // PLACEHOLDER: Nija to refine these two paragraphs.
   paragraphs: [
     "I'm a cybersecurity-focused technology professional pursuing a Master of Information Technology (Cybersecurity) at the University of Melbourne. My work centres on secure full-stack development, threat detection, and risk analysis — architecting platforms with RBAC, JWT-based authentication, and CSRF protection, and testing them against the OWASP Top 10.",
-    "I'm also a UI/UX designer. I care about the details most people don't notice — typography, motion, hierarchy — and I bring that craft to everything I build, from Figma prototypes to shipped React interfaces. The overlap is the point: security you can actually use starts with good design.",
+    "I'm also a UI/UX designer. I care about the details most people don't notice - typography, motion, hierarchy, and I bring that craft to everything I build, from Figma prototypes to shipped React interfaces. The overlap is the point: security you can actually use starts with good design.",
   ],
   stats: [
     { label: "Master's @ UniMelb" },
